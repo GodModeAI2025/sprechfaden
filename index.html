@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' blob: data: http://127.0.0.1:8080 http://127.0.0.1:11434; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Sprechfaden · Diktat und Gespräche</title>
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+<script defer src="vendor/fflate.js"></script><script defer src="vendor/vosk.js"></script>
+<script defer src="core.js"></script><script defer src="sound.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<noscript>Bitte JavaScript für Sprechfaden einschalten.</noscript>
+<aside id="rail" aria-label="Archiv">
+<div class="brand"><img alt="" src="icon.svg" width="38" height="38">Sprechfaden<button class="mini mobile" data-act="hide" aria-label="Archiv schließen" data-ico="x"></button></div>
+<button class="primary wide" data-act="home" data-ico="plus">Neue Aufnahme</button>
+<label class="search"><span data-ico="search"></span><input id="query" type="search" placeholder="Archiv durchsuchen" aria-label="Archiv durchsuchen"></label>
+<div class="line"><strong id="archiveTitle">Archiv</strong><small id="count"></small></div>
+<div id="archive"></div>
+<div class="foot">
+<button data-act="dict" data-ico="book">Wörterbuch</button>
+<button data-act="models" data-ico="chip">Sprachmodelle</button>
+<button data-act="settings" data-ico="settings">Einstellungen</button>
+</div>
+</aside>
+<div id="shade" hidden data-act="hide"></div>
+<main>
+<header>
+<button class="mini mobile" data-act="show" aria-label="Archiv öffnen" data-ico="menu"></button>
+<div class="mobile wordmark"><img src="icon.svg" width="30" height="30" alt="">Sprechfaden</div>
+<span id="status" role="status">Speicher wird geprüft …</span>
+<div class="right row">
+<button class="mini desktop" data-act="theme" data-ico="theme" aria-label="Darstellung wechseln" title="Darstellung wechseln"></button>
+<a class="mini desktop" href="https://github.com/GodModeAI2025/sprechfaden" aria-label="GitHub · privates Repository" target="_blank" rel="noopener noreferrer" data-ico="git"></a>
+<button class="mini" data-act="help" aria-label="Hilfe und Browsercheck" data-ico="help"></button>
+</div>
+</header>
+<div id="notice"></div>
+<div id="screen"></div>
+</main>
+<dialog id="modal" aria-labelledby="modalHeading"><div class="line"><h2 id="modalHeading"></h2><button class="mini" aria-label="Schließen" data-act="close" data-ico="x"></button></div><div id="body"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="importer" hidden accept="audio/*,.wav,.m4a,.mp3,.ogg,.opus,.webm,.flac,.txt,.srt,.vtt">
+<input type="file" id="modelFile" hidden accept=".zip">
+<input type="file" id="restoreFile" hidden accept=".json">
+</body></html>
